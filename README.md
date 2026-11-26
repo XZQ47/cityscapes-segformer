@@ -130,4 +130,14 @@ src/viz.py          三联图（原图/GT/预测）
 src/collect.py      汇总 results/*.json -> summary.md
 ```
 
-数据许可以 Cityscapes 官方为准（非商用、研究用途）。
+## 数据来源与许可
+
+本项目**不包含、也不分发**任何 Cityscapes 图像或分割掩码，仓库里只有代码、配置与指标结果。
+
+- 数据集：**Cityscapes** — 官方地址 <https://www.cityscapes-dataset.com/>（需注册同意许可后下载）
+- 许可：Cityscapes 为**非商业研究用途**授权，版权归 Daimler AG 等原始作者所有；商用需另行申请
+- 本仓库实际使用的镜像：HuggingFace `Chris1/cityscapes_segmentation`（<https://huggingface.co/datasets/Chris1/cityscapes_segmentation>），
+  仅为你避免注册流程的转载副本，**使用前请确认你已同意 Cityscapes 官方许可条款**
+- 获取方式：`powershell -ExecutionPolicy Bypass -File scripts/fetch_data.ps1`，数据落到本地 `data/`（已被 `.gitignore` 排除）
+
+本项目完成于 2026 年上学期（课程项目），代码于 2026-11 整理并开源。
