@@ -8,6 +8,8 @@
 
 ## 结果（2026-11-24，val = 官方 500 张，协议见下）
 
+![Cityscapes val mIoU comparison](results/figs/miou_compare.png)
+
 | 配置 | TTA | mIoU | 像素准确率 | 说明 |
 |---|---|---|---|---|
 | B0 从头训 40 epoch @512 | none | 0.6577 | 0.9393 | 只用 ImageNet 主干，14,840 iter |

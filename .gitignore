@@ -8,3 +8,4 @@ __pycache__/
 
 # 数据集图像衍生的可视化不随仓库分发（版权归数据集作者）
 results/figs/*.png
+!results/figs/miou_compare.png
