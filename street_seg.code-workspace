@@ -1,0 +1,15 @@
+{
+    "folders": [
+        { "path": "." }
+    ],
+    "settings": {
+        "python.defaultInterpreterPath": "D:\\anaconda\\envs\\defect\\python.exe",
+        "python.terminal.activateEnvironment": true,
+        "terminal.integrated.env.windows": {
+            "PYTHONPATH": "E:\\street_seg\\src",
+            "PYTHONIOENCODING": "utf-8",
+            "HF_ENDPOINT": "https://hf-mirror.com"
+        },
+        "files.encoding": "utf8"
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "python.defaultInterpreterPath": "D:\\anaconda\\envs\\defect\\python.exe",
+    "python.terminal.activateEnvironment": true,
+    "python.envFile": "${workspaceFolder}\\.env",
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "terminal.integrated.env.windows": {
+        "PYTHONPATH": "${workspaceFolder}\\src",
+        "PYTHONIOENCODING": "utf-8",
+        "HF_ENDPOINT": "https://hf-mirror.com",
+        "HF_HUB_DISABLE_SYMLINKS_WARNING": "1"
+    },
+    "files.encoding": "utf8",
+    "files.autoGuessEncoding": false,
+    "[python]": {
+        "editor.formatOnSave": false,
+        "editor.rulers": [
+            100
+        ]
+    }
+}

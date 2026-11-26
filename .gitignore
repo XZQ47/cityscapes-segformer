@@ -1,0 +1,7 @@
+data/raw/
+data/img/
+data/mask/
+runs/
+__pycache__/
+*.pyc
+.vscode/*.log

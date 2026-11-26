@@ -1,0 +1,75 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "1. prepare data (parquet -> img/mask)",
+            "type": "shell",
+            "command": "& 'D:\\anaconda\\envs\\defect\\python.exe' prepare.py",
+            "options": { "cwd": "${workspaceFolder}\\src" },
+            "problemMatcher": []
+        },
+        {
+            "label": "2. eval official B0 (zero-shot, 500 val)",
+            "type": "shell",
+            "command": "& 'D:\\anaconda\\envs\\defect\\python.exe' evaluate.py --model-id nvidia/segformer-b0-finetuned-cityscapes-1024-1024 --tta none --out ..\\results\\eval_official_b0_none.json",
+            "options": { "cwd": "${workspaceFolder}\\src" },
+            "problemMatcher": []
+        },
+        {
+            "label": "3. train B0 from scratch (40 ep)",
+            "type": "shell",
+            "command": "& 'D:\\anaconda\\envs\\defect\\python.exe' train.py --model nvidia/mit-b0 --epochs 40 --batch-size 8 --out ..\\runs\\b0_512_ce",
+            "options": { "cwd": "${workspaceFolder}\\src" },
+            "problemMatcher": []
+        },
+        {
+            "label": "4. finetune B0 from official weights (10 ep)",
+            "type": "shell",
+            "command": "& 'D:\\anaconda\\envs\\defect\\python.exe' train.py --model nvidia/segformer-b0-finetuned-cityscapes-1024-1024 --epochs 10 --batch-size 8 --lr 1e-5 --out ..\\runs\\b0_ft10",
+            "options": { "cwd": "${workspaceFolder}\\src" },
+            "problemMatcher": []
+        },
+        {
+            "label": "5. finetune B2 from official weights (10 ep)",
+            "type": "shell",
+            "command": "& 'D:\\anaconda\\envs\\defect\\python.exe' train.py --model nvidia/segformer-b2-finetuned-cityscapes-1024-1024 --epochs 10 --batch-size 4 --lr 1e-5 --out ..\\runs\\b2_ft10",
+            "options": { "cwd": "${workspaceFolder}\\src" },
+            "problemMatcher": []
+        },
+        {
+            "label": "6. eval best.pt (no TTA)",
+            "type": "shell",
+            "command": "& 'D:\\anaconda\\envs\\defect\\python.exe' evaluate.py --ckpt ..\\runs\\b0_512_ce\\best.pt --tta none --out ..\\results\\eval_b0scratch_none.json",
+            "options": { "cwd": "${workspaceFolder}\\src" },
+            "problemMatcher": []
+        },
+        {
+            "label": "7. eval best.pt (full TTA)",
+            "type": "shell",
+            "command": "& 'D:\\anaconda\\envs\\defect\\python.exe' evaluate.py --ckpt ..\\runs\\b0_512_ce\\best.pt --tta full --out ..\\results\\eval_b0scratch_full.json",
+            "options": { "cwd": "${workspaceFolder}\\src" },
+            "problemMatcher": []
+        },
+        {
+            "label": "8. latency benchmark",
+            "type": "shell",
+            "command": "& 'D:\\anaconda\\envs\\defect\\python.exe' predict.py --ckpt ..\\runs\\b0_512_ce\\best.pt --bench --tag b0scratch",
+            "options": { "cwd": "${workspaceFolder}\\src" },
+            "problemMatcher": []
+        },
+        {
+            "label": "9. qualitative grid (6 val images)",
+            "type": "shell",
+            "command": "& 'D:\\anaconda\\envs\\defect\\python.exe' viz.py --ckpt ..\\runs\\b0_512_ce\\best.pt --tta flip --n 6 --out ..\\results\\figs\\qual_b0.png",
+            "options": { "cwd": "${workspaceFolder}\\src" },
+            "problemMatcher": []
+        },
+        {
+            "label": "10. collect results -> summary.md",
+            "type": "shell",
+            "command": "& 'D:\\anaconda\\envs\\defect\\python.exe' collect.py --write",
+            "options": { "cwd": "${workspaceFolder}\\src" },
+            "problemMatcher": []
+        }
+    ]
+}

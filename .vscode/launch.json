@@ -1,0 +1,38 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "train SegFormer-B0",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}\\src\\train.py",
+            "cwd": "${workspaceFolder}\\src",
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}\\src",
+                "HF_ENDPOINT": "https://hf-mirror.com"
+            },
+            "args": ["--model", "nvidia/mit-b0", "--epochs", "2", "--out", "..\\runs\\debug"]
+        },
+        {
+            "name": "evaluate best.pt",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}\\src\\evaluate.py",
+            "cwd": "${workspaceFolder}\\src",
+            "console": "integratedTerminal",
+            "env": { "PYTHONPATH": "${workspaceFolder}\\src" },
+            "args": ["--limit", "40"]
+        },
+        {
+            "name": "predict one image",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}\\src\\predict.py",
+            "cwd": "${workspaceFolder}\\src",
+            "console": "integratedTerminal",
+            "env": { "PYTHONPATH": "${workspaceFolder}\\src" },
+            "args": ["--image", "..\\data\\img\\val\\000000.jpg"]
+        }
+    ]
+}
